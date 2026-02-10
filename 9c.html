@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Kelas Kece</title>
+    <!-- Google Fonts & Animate.css -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com"/>
+    
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --bg-color: #f0f2f5;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Overlay Awal (Untuk Musik) */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; transition: 0.5s;
+        }
+
+        /* Header / Nama Kelas */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 20px;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .class-title { font-family: 'Pacifico', cursive; font-size: 4rem; margin: 0; }
+
+        /* Section Global */
+        section { padding: 50px 20px; max-width: 1000px; margin: auto; text-align: center; }
+        .card { 
+            background: white; padding: 30px; border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-10px); }
+
+        /* Developer Section */
+        .dev-photo, .teacher-photo {
+            width: 150px; height: 150px; border-radius: 50%;
+            object-fit: cover; border: 5px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Kenangan Kita (Murid) */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; margin-top: 30px;
+        }
+        .student-div {
+            background: white; border-radius: 15px; overflow: hidden;
+            padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .student-photo {
+            width: 100%; height: 200px; object-fit: cover; border-radius: 10px;
+            transition: 0.5s;
+        }
+        .student-photo:hover { transform: scale(1.1); filter: brightness(80%); }
+
+        /* Tombol Interaktif */
+        .btn {
+            background: var(--primary-color); color: white; border: none;
+            padding: 12px 25px; border-radius: 30px; cursor: pointer;
+            font-weight: bold; text-decoration: none; display: inline-block;
+            margin-top: 15px; transition: 0.3s;
+        }
+        .btn:hover { background: #5649c0; transform: scale(1.05); }
+
+        h2 { font-size: 2.5rem; color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Masuk untuk Musik -->
+    <div id="overlay">
+        <h2 style="color: white;">Selamat Datang!</h2>
+        <button class="btn" onclick="startWebsite()">Klik untuk Masuk & Putar Musik 🎵</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com" type="audio/mpeg">
+    </audio>
+
+    <header class="animate__animated animate__fadeInDown">
+        <h1 class="class-title">Nama Kelas Kamu</h1>
+        <p>Kebersamaan adalah kunci segalanya</p>
+    </header>
+
+    <!-- Section Developer -->
+    <section>
+        <div class="card animate__animated animate__zoomIn">
+            <h3>About Website Developer</h3>
+            <img src="img/dev.jpg" alt="Foto Pembuat" class="dev-photo">
+            <p><strong>Pembuat Website:</strong> [Nama Kamu]</p>
+            <p>"Saya adalah murid yang senang berkreasi melalui kode untuk mengabadikan momen kita."</p>
+        </div>
+    </section>
+
+    <!-- Section Wali Kelas -->
+    <section>
+        <div class="card animate__animated animate__fadeInUp">
+            <h2>Wali Kelas Kita</h2>
+            <img src="img/guru.jpg" alt="Foto Wali Kelas" class="teacher-photo">
+            <p style="font-size: 1.2rem; font-weight: bold;">Nama Wali Kelas, S.Pd.</p>
+            <p>"Pendidikan adalah senjata paling ampuh untuk mengubah dunia."</p>
+        </div>
+    </section>
+
+    <!-- Section Kenangan Kita (Murid) -->
+    <section>
+        <h2 class="animate__animated animate__heartBeat animate__infinite">📸 Kenangan Kita</h2>
+        <div class="memories-grid">
+            <div class="student-div animate__animated animate__fadeIn">
+                <img src="img/murid1.jpg" alt="Murid 1" class="student-photo">
+                <p>Nama Murid 1</p>
+            </div>
+            <div class="student-div animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+                <img src="img/murid2.jpg" alt="Murid 2" class="student-photo">
+                <p>Nama Murid 2</p>
+            </div>
+            <div class="student-div animate__animated animate__fadeIn" style="animation-delay: 0.4s;">
+                <img src="img/murid3.jpg" alt="Murid 3" class="student-photo">
+                <p>Nama Murid 3</p>
+            </div>
+            <div class="student-div animate__animated animate__fadeIn" style="animation-delay: 0.6s;">
+                <img src="img/murid4.jpg" alt="Murid 4" class="student-photo">
+                <p>Nama Murid 4</p>
+            </div>
+            <div class="student-div animate__animated animate__fadeIn" style="animation-delay: 0.8s;">
+                <img src="img/murid5.jpg" alt="Murid 5" class="student-photo">
+                <p>Nama Murid 5</p>
+            </div>
+        </div>
+        <a href="#" class="btn">Lihat Semua Foto</a>
+    </section>
+
+    <footer style="padding: 30px; text-align: center; color: #777;">
+        &copy; 2024 Website Kelas - Dibuat dengan ❤️
+    </footer>
+
+    <script>
+        function startWebsite() {
+            // Putar Musik
+            var audio = document.getElementById("bgMusic");
+            audio.play();
+            
+            // Hilangkan Overlay
+            document.getElementById("overlay").style.opacity = "0";
+            setTimeout(function(){
+                document.getElementById("overlay").style.display = "none";
+            }, 500);
+        }
+    </script>
+</body>
+</html>
